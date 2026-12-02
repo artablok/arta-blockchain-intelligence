@@ -147,7 +147,7 @@ class Intel:
                           "verdict": row["verdict"]}
         why = f"Uses the ticker {sym} but is not one of the {len(target['contracts'])} official contracts of CMC asset #{target['id']}"
         if row["verdict"] == "likely_impersonator":
-            out["findings"].append(Finding("IMPERSONATION", f"Likely impersonates {target['name']} (CMC #{target.get('rank')})", "critical", 40,
+            out["findings"].append(Finding("IMPERSONATION", f"Likely impersonates {target['name']} (CMC rank #{target.get('rank')})", "critical", 40,
                                            why + "; independent evidence below", {"cmc_id": target["id"]}))
             for f in row["findings"]:
                 if f["code"] in ("MIXED_SCRIPT", "LOGO_REUSE", "SITE_REUSE", "INFLATED_MCAP"):

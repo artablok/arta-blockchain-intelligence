@@ -129,10 +129,10 @@ def scan_market(rows: list[dict]) -> dict[str, Any]:
         if zt is not None and turn is not None and not stable_flags[i]:
             ev = {"turnover": round(turn, 4), "robust_z": round(zt, 2)}
             if turn > 3 and zt > 3.5:
-                f.append(Finding("WASH_TURNOVER", "Extreme turnover", "critical", 40,
+                f.append(Finding("UNUSUAL_TURNOVER", "Extreme turnover", "critical", 40,
                                  f"24h volume is {turn:.1f}x market cap (robust z {zt:.1f}); a pattern seen in wash trading, worth review", ev))
             elif zt > 3.5 and turn > 0.5:
-                f.append(Finding("WASH_TURNOVER", "Abnormal turnover", "high", 28,
+                f.append(Finding("UNUSUAL_TURNOVER", "Abnormal turnover", "high", 28,
                                  f"24h volume is {turn:.2f}x market cap (robust z {zt:.1f})", ev))
             elif zt > 2.5 and turn > 0.25:
                 f.append(Finding("HIGH_TURNOVER", "Elevated turnover", "medium", 12,

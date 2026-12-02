@@ -316,7 +316,7 @@ async function runImpersonation(sym) {
     const showOfficial = $("#im-out").dataset.showOfficial === "1";
     const rows = r.candidates.filter((x) => showOfficial || !x.verdict.startsWith("official"));
     $("#im-out").innerHTML = `<div class="grid g4">
-      <div class="card kpi"><div class="l">Canonical asset</div><div class="tokcell">${safeImg(t.logo)}<div class="v" style="font-size:19px">${esc(t.symbol)}</div></div><div class="d muted">${esc(t.name)} · CMC #${esc(t.rank)} · ${t.official_contracts} contracts</div></div>
+      <div class="card kpi"><div class="l">Canonical asset</div><div class="tokcell">${safeImg(t.logo)}<div class="v" style="font-size:19px">${esc(t.symbol)}</div></div><div class="d muted">${esc(t.name)} · CMC rank #${esc(t.rank)} · ${t.official_contracts} contracts</div></div>
       <div class="card kpi"><div class="l">Likely impersonators</div><div class="v down">${c.likely_impersonator || 0}</div><div class="d muted">+ ${c.unverified_lookalike || 0} unverified look-alikes to review</div></div>
       <div class="card kpi"><div class="l">Other look-alikes</div><div class="v">${(c.other_listed_asset || 0) + (c.unverified_deployment || 0)}</div><div class="d muted">${c.other_listed_asset || 0} CMC-listed · ${c.unverified_deployment || 0} unverified</div></div>
       <div class="card kpi"><div class="l">Official deployments found</div><div class="v up">${(c.official || 0) + (c.official_variant || 0)}</div></div></div>

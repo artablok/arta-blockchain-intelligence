@@ -68,7 +68,7 @@ def executive_summary(result: dict) -> list[str]:
             label = {"official": "an official deployment of", "official_variant": "a CMC-mapped deployment of",
                      "likely_impersonator": "**NOT** an official contract (with independent impersonation evidence) of",
                      "unverified_lookalike": "**not** one of the official contracts of"}.get(ident["verdict"], "unrelated to (shares the ticker of)")
-            out.append(f"Identity check: this contract is {label} {ident['matches_asset']} (CMC #{ident.get('rank')}).")
+            out.append(f"Identity check: this contract is {label} {ident['matches_asset']} (CMC rank #{ident.get('rank')}).")
         out.append(f"Price {_usd(t['price'])}, market cap {_usd(t['market_cap'])}, liquidity {_usd(t['liquidity_usd'])}, 24h volume {_usd(t['volume_24h'])}.")
         if t.get("holders") is not None:
             out.append(f"{t['holders']:,} holders; token age {t['age_days'] if t['age_days'] is not None else '—'} days.")

@@ -45,7 +45,7 @@ moderator can act on in seconds.
   578k holders, $25M liquidity). Bridged USDT on NEAR with $99M liquidity is classed as an *unverified deployment*,
   not a scam.
 - **Market:** in the top 200, two assets trade at **3.1× and 1.9× their market cap** in 24h against a 0.048× median,
-  a turnover pattern that warrants a wash-trading review.
+  a turnover pattern that warrants further investigation.
 
 > Scores are screening signals, not accusations. See [How the scores work](#how-the-scores-work).
 

@@ -34,7 +34,7 @@ def test_market_scan_detects_each_pattern():
     res = scan_market(_universe())
     by = {a["symbol"] + str(a["id"]): a for a in res["assets"]}
     codes = lambda k: {f["code"] for f in by[k]["findings"]}
-    assert "WASH_TURNOVER" in codes("WASH60")
+    assert "UNUSUAL_TURNOVER" in codes("WASH60")
     assert "STABLE_DEPEG" in codes("USDX61")
     assert {"PRICE_SHOCK", "VOLUME_SPIKE"} <= codes("PUMP62")
     assert "TICKER_COLLISION" in codes("C163")
