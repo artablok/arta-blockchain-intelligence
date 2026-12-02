@@ -1,0 +1,33 @@
+# Secrets — never commit API keys
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local runtime data
+.cache/
+reports/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal business documents (never publish)
+private/
+
+# CoinMarketCap API responses: CMC Terms of Use prohibit redistributing Content.
+# Recordings stay local (ARTA_RECORD=1); never commit them.
+demo/snapshots/
+
+# Local tooling
+.claude/

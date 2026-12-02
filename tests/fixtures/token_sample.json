@@ -1,0 +1,77 @@
+{
+ "data": {
+  "n": "Sample Token",
+  "sym": "SMPL",
+  "addr": "0x1111111111111111111111111111111111111111",
+  "plt": "Ethereum",
+  "crt": "0x2222222222222222222222222222222222222222",
+  "own": "0x0000000000000000000000000000000000000000",
+  "web": "https://sample.example",
+  "pubAt": "1681483895000",
+  "lchAt": "1794012179000",
+  "mcap": "1500000000",
+  "liqUsd": "25000000",
+  "p": "0.0000035",
+  "sts": [
+   {
+    "tp": "1h",
+    "vu": "30000",
+    "txs": "75",
+    "nb": "19",
+    "ns": "56",
+    "bvu": "12000.0",
+    "svu": "18000.0",
+    "but": "8",
+    "sut": "23",
+    "pc": 0.005,
+    "ut": "31"
+   },
+   {
+    "tp": "24h",
+    "vu": "815000",
+    "txs": "1640",
+    "nb": "780",
+    "ns": "860",
+    "bvu": "326000.0",
+    "svu": "489000.0",
+    "but": "190",
+    "sut": "232",
+    "pc": -0.05,
+    "ut": "422"
+   }
+  ],
+  "pls": [
+   {
+    "addr": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "v24": "600000",
+    "t0": {
+     "sym": "SMPL"
+    },
+    "t1": {
+     "sym": "WETH"
+    },
+    "exn": "Uniswap v2",
+    "liqUsd": "20000000"
+   },
+   {
+    "addr": "0xcccccccccccccccccccccccccccccccccccccccc",
+    "v24": "80000",
+    "t0": {
+     "sym": "SMPL"
+    },
+    "t1": {
+     "sym": "WETH"
+    },
+    "exn": "Uniswap v3",
+    "liqUsd": "2000000"
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 10,
+  "credit_count": 1
+ }
+}

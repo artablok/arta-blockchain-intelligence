@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arta Blockchain Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c8dff'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<aside>
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div><b>Arta Intelligence</b><span>Market integrity · Token risk</span></div>
+  </div>
+  <nav id="nav">
+    <button data-view="overview" class="active"><span class="ico">◎</span>Market Overview</button>
+    <button data-view="anomalies"><span class="ico">⚠</span>Market Anomalies</button>
+    <button data-view="scanner"><span class="ico">⌕</span>Token Risk Scanner</button>
+    <button data-view="impersonation"><span class="ico">⧉</span>Impersonation Radar</button>
+    <button data-view="brand"><span class="ico">⛨</span>Brand Protection</button>
+    <button data-view="launches"><span class="ico">✦</span>New Launches</button>
+    <button data-view="evidence"><span class="ico">≡</span>API Evidence</button>
+  </nav>
+  <div class="side-foot">
+    Data provided by <a href="https://coinmarketcap.com" target="_blank" rel="noopener">CoinMarketCap.com</a><br>
+    Built by <a href="https://artablockchain.in/" target="_blank" rel="noopener">Arta Blockchain</a><br>
+    © 2026 Arta Blockchain. All rights reserved.<br>Risk screening, not investment advice<br>
+    <span id="ver"></span>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div><h1 id="view-title">Market Overview</h1><p id="view-sub">Global market state and integrity snapshot</p></div>
+    <div class="badges"><span class="badge" id="src-badge">…</span><span class="badge" id="calls-badge">0 calls</span></div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="view active" id="v-overview">
+    <div class="grid g4" id="ov-kpis"></div>
+    <div class="grid g3 mt">
+      <div class="card"><h3>Fear &amp; Greed <span class="sub">CMC proprietary</span></h3><div id="ov-fng"></div></div>
+      <div class="card"><h3>Altcoin Season <span class="sub">index 0–100</span></h3><div id="ov-alt"></div></div>
+      <div class="card"><h3>CMC100 Index</h3><div id="ov-cmc100"></div></div>
+    </div>
+    <div class="grid g12 mt">
+      <div class="card"><h3>Integrity snapshot <span class="sub">top 200</span></h3><div id="ov-integrity"><div class="empty"><span class="spinner"></span>Scanning…</div></div></div>
+      <div class="card"><h3>Highest anomaly scores <span class="sub"><a href="#" data-goto="anomalies">open scanner →</a></span></h3><div id="ov-top"></div></div>
+    </div>
+  </section>
+
+  <!-- ANOMALIES -->
+  <section class="view" id="v-anomalies">
+    <div class="controls">
+      <label class="muted">Universe</label>
+      <select id="an-limit"><option value="100">Top 100</option><option value="200" selected>Top 200</option><option value="500">Top 500</option><option value="1000">Top 1000</option></select>
+      <select id="an-filter"><option value="flagged">Flagged only</option><option value="all">All assets</option><option value="high">High &amp; critical</option></select>
+      <button class="btn" id="an-run">Run scan</button>
+      <span style="flex:1"></span>
+      <div class="report-links" data-kind="market_scan"></div>
+    </div>
+    <div class="grid g21">
+      <div class="card"><h3>Turnover vs market cap <span class="sub">log scale · colour = anomaly level · hover for detail</span></h3><div id="an-scatter"></div></div>
+      <div class="card"><h3>Signal frequency</h3><div id="an-signals"></div></div>
+    </div>
+    <div class="card mt"><h3>Assets <span class="sub" id="an-count"></span></h3><div class="tbl-wrap" id="an-table"></div></div>
+  </section>
+
+  <!-- SCANNER -->
+  <section class="view" id="v-scanner">
+    <div class="controls">
+      <input type="text" class="wide" id="sc-q" placeholder="Search a token by name, ticker or contract address (e.g. PEPE, 0x6982…)">
+      <button class="btn" id="sc-search">Search</button>
+      <span class="muted">or</span>
+      <select id="sc-plat"><option value="ethereum">Ethereum</option><option value="bsc">BSC</option><option value="solana">Solana</option><option value="base">Base</option><option value="arbitrum">Arbitrum</option><option value="tron">TRON</option><option value="polygon">Polygon</option></select>
+      <input type="text" id="sc-addr" placeholder="contract address" style="width:300px">
+      <button class="btn ghost" id="sc-scan">Scan address</button>
+    </div>
+    <div id="sc-results"></div>
+    <div id="sc-report"></div>
+  </section>
+
+  <!-- IMPERSONATION -->
+  <section class="view" id="v-impersonation">
+    <div class="controls">
+      <input type="text" id="im-sym" placeholder="Ticker of the real asset (e.g. USDT)" style="width:260px">
+      <button class="btn" id="im-run">Scan for impersonators</button>
+      <span class="chips" id="im-chips"></span>
+      <span style="flex:1"></span>
+      <div class="report-links" data-kind="impersonation"></div>
+    </div>
+    <div id="im-out"><div class="card empty">Pick an asset to find tokens that copy its ticker, name, logo or website across every chain CMC indexes.</div></div>
+  </section>
+
+  <!-- BRAND -->
+  <section class="view" id="v-brand">
+    <div class="controls">
+      <input type="text" class="wide" id="br-syms" value="USDT, USDC, ETH, PEPE, TRUMP">
+      <button class="btn" id="br-run">Run watchlist</button>
+      <span style="flex:1"></span>
+      <div class="report-links" data-kind="brand_protection"></div>
+    </div>
+    <div class="notice info" style="margin-bottom:14px">Brand protection monitors a watchlist of assets (an exchange's listings, a wallet's default tokens, or a project's own token) and surfaces new unofficial look-alike contracts for review. Each symbol costs 3–4 API calls.</div>
+    <div id="br-out"></div>
+  </section>
+
+  <!-- LAUNCHES -->
+  <section class="view" id="v-launches">
+    <div class="controls">
+      <select id="nl-chain"><option value="1,14,16,199">Ethereum + BSC + Solana + Base</option><option value="1">Ethereum</option><option value="14">BSC</option><option value="16">Solana</option><option value="199">Base</option></select>
+      <button class="btn" id="nl-run">Triage new launches</button>
+      <span style="flex:1"></span>
+      <div class="report-links" data-kind="new_launches"></div>
+    </div>
+    <div id="nl-out"><div class="card empty">Freshly launched DEX tokens, auto-scored for rug and honeypot patterns. Uses <span class="mono">POST /v1/dex/new/list</span> (Startup tier).</div></div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section class="view" id="v-evidence">
+    <div class="grid g4" id="ev-kpis"></div>
+    <div class="grid g12 mt">
+      <div class="card"><h3>Endpoints used</h3><div id="ev-endpoints"></div></div>
+      <div class="card"><h3>Request log <span class="sub">most recent first · API key never logged</span></h3><div class="tbl-wrap" id="ev-log"></div></div>
+    </div>
+  </section>
+</main>
+<div class="chart-tip" id="tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

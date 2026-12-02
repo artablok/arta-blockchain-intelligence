@@ -1,0 +1,61 @@
+{
+ "data": [
+  {
+   "platformName": "Ethereum",
+   "tokenContractAddress": "0x1111111111111111111111111111111111111111",
+   "securityLevel": "safe",
+   "extra": {
+    "buyTax": "0",
+    "sellTax": "0",
+    "source": "SYNTHETIC"
+   },
+   "evmDisplay": {
+    "honeypotStatus": "Unknown",
+    "unverifiedContractStatus": "No",
+    "rugPullStatus": "Unknown",
+    "fakeTokenStatus": "Unknown"
+   },
+   "securityItems": [
+    {
+     "code": "Whitelist Restrictions Not Found",
+     "riskCode": "whitelist_function",
+     "riskyLevel": "g",
+     "isHit": false,
+     "des": "Synthetic check.",
+     "groupId": "CONTRACT_RISK"
+    },
+    {
+     "code": "Blacklist Restrictions Found",
+     "riskCode": "blacklist_function",
+     "riskyLevel": "y",
+     "isHit": true,
+     "des": "Synthetic check.",
+     "groupId": "CONTRACT_RISK"
+    },
+    {
+     "code": "Minting Risk Not Found",
+     "riskCode": "mintable",
+     "riskyLevel": "g",
+     "isHit": false,
+     "des": "Synthetic check.",
+     "groupId": "CONTRACT_RISK"
+    },
+    {
+     "code": "Contract Code Verified",
+     "riskCode": "unverified_contract",
+     "riskyLevel": "g",
+     "isHit": false,
+     "des": "Synthetic check.",
+     "groupId": "CONTRACT_RISK"
+    }
+   ]
+  }
+ ],
+ "status": {
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 10,
+  "credit_count": 1
+ }
+}

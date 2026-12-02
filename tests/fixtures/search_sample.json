@@ -1,0 +1,77 @@
+{
+ "data": {
+  "total": 6,
+  "tks": [
+   {
+    "n": "Sample Dollar",
+    "s": "USDX",
+    "addr": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "plt": "Ethereum",
+    "liq": 350000000.0,
+    "v24h": 175000000.0,
+    "mc": 80000000000.0,
+    "pu": "1.0",
+    "cid": 9001
+   },
+   {
+    "n": "Sample Dollar",
+    "s": "USDX",
+    "addr": "TSampleTronAddr0001",
+    "plt": "TRON",
+    "liq": 500000000.0,
+    "v24h": 250000000.0,
+    "mc": 90000000000.0,
+    "pu": "1.0",
+    "cid": 9001
+   },
+   {
+    "n": "Bridged USDX",
+    "s": "USDX",
+    "addr": "0xdddddddddddddddddddddddddddddddddddddddd",
+    "plt": "Anubis",
+    "liq": 160000000.0,
+    "v24h": 80000000.0,
+    "mc": 180000000.0,
+    "pu": "1.0",
+    "cid": 9002
+   },
+   {
+    "n": "Sample Dollar",
+    "s": "USDX",
+    "addr": "bridge-usdx.sample.near",
+    "plt": "Near",
+    "liq": 99000000.0,
+    "v24h": 49500000.0,
+    "mc": 7700000.0,
+    "pu": "1.0"
+   },
+   {
+    "n": "Sample Dollar",
+    "s": "USDX",
+    "addr": "FakeSampleMint0001",
+    "plt": "Solana",
+    "liq": 40.0,
+    "v24h": 20.0,
+    "mc": 5000000.0,
+    "pu": "1.0"
+   },
+   {
+    "n": "Unrelated",
+    "s": "ABC",
+    "addr": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "plt": "BSC",
+    "liq": 1000.0,
+    "v24h": 500.0,
+    "mc": 50000.0,
+    "pu": "1.0"
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 10,
+  "credit_count": 1
+ }
+}

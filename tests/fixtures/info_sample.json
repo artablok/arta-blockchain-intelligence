@@ -1,0 +1,42 @@
+{
+ "data": {
+  "9001": {
+   "id": 9001,
+   "name": "Sample Dollar",
+   "symbol": "USDX",
+   "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/9001.png",
+   "urls": {
+    "website": [
+     "https://sampledollar.example"
+    ]
+   },
+   "contract_address": [
+    {
+     "contract_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "platform": {
+      "name": "Ethereum",
+      "coin": {
+       "id": "1027"
+      }
+     }
+    },
+    {
+     "contract_address": "TSampleTronAddr0001",
+     "platform": {
+      "name": "TRON",
+      "coin": {
+       "id": "1958"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "status": {
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 10,
+  "credit_count": 1
+ }
+}

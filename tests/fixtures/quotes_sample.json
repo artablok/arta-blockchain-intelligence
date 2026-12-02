@@ -1,0 +1,33 @@
+{
+ "data": [
+  {
+   "id": 9001,
+   "name": "Sample Dollar",
+   "symbol": "USDX",
+   "slug": "sample-dollar",
+   "cmc_rank": 3,
+   "tags": [
+    {
+     "slug": "stablecoin",
+     "name": "Stablecoin",
+     "category": "CATEGORY"
+    }
+   ]
+  },
+  {
+   "id": 9002,
+   "name": "Bridged USDX",
+   "symbol": "USDX",
+   "slug": "bridged-usdx",
+   "cmc_rank": 7000,
+   "tags": []
+  }
+ ],
+ "status": {
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 10,
+  "credit_count": 1
+ }
+}
