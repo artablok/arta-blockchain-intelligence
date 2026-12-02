@@ -7,6 +7,32 @@ Everything needed for the DoraHacks BUIDL form for **Build with CMC: API Hackath
 **Submissions close: Wednesday, 9 December 2026, 23:59 UTC** (official CMC hackathon page).
 Judging runs 10–25 December 2026, and results follow on 30 December 2026.
 
+## DoraHacks BUIDL form: field by field
+
+| Field | Value |
+|---|---|
+| BUIDL name | Arta Blockchain Intelligence |
+| Team / profile | Arta Blockchain · https://artablockchain.in/ · support@artablockchain.in |
+| Track | Markets and Trading Tools |
+| Tagline (≤ 1 line) | Explainable token-risk and market-integrity scanner built on the CoinMarketCap API |
+| Description | Section "Description" below |
+| GitHub | https://github.com/artablok/arta-blockchain-intelligence |
+| Demo video | YouTube (unlisted) link, after recording |
+| CMC endpoints used | Table "CMC API endpoints used" below |
+| Evidence of a real API call | https://github.com/artablok/arta-blockchain-intelligence/blob/main/docs/API_EVIDENCE.md |
+| What the API made possible / where it got in the way | Section of the same name below |
+| X post URL | URL of the post below, after publishing |
+| Website | https://artablockchain.in/ |
+| License | Source-available evaluation license, © 2026 Arta Blockchain. All rights reserved. |
+
+## Links for announcements (Telegram, CMC Community, X)
+
+- Repository: https://github.com/artablok/arta-blockchain-intelligence
+- DoraHacks BUIDL: add once created
+- Demo video: add once uploaded
+- Hashtag: `#BuildwithCMC` · mention `@CoinMarketCap` on X
+- Wording: use "likely impersonator" / "unverified look-alike" / "warrants review", never "scam" for a named token.
+
 ## Track
 
 **Markets and Trading Tools**: a scanner and screener that protects traders before they buy.
@@ -98,7 +124,7 @@ with our key. The dashboard's *API Evidence* page and every report appendix list
 
 | Criterion (points) | Where it is demonstrated |
 |---|---|
-| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 28 automated tests; CI |
+| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 28 automated tests, verified from a clean clone |
 | Usefulness to a real person (25) | Pre-trade token check, wallet look-alike warning, listing due diligence, brand monitoring; one-click reports |
 | Interesting use of the API (20) | 16 endpoints across CEX + DEX joined into one identity model; robust statistics on listings; security + flow + holders fused into an explainable score |
 | Code quality and documentation (15) | Typed modules, one wrapper per endpoint, caching/rate limiting/backoff, no secrets or CMC data committed, architecture + evidence docs |
@@ -126,6 +152,7 @@ Step-by-step recording guide: `private/ДЕМО-ВИДЕО.md` (local, not publi
 >
 > 🎥 <demo video link>
 > 🔗 <DoraHacks BUIDL link>
+> 💻 github.com/artablok/arta-blockchain-intelligence
 >
 > #BuildwithCMC
 
@@ -140,6 +167,6 @@ Step-by-step recording guide: `private/ДЕМО-ВИДЕО.md` (local, not publi
 - [x] Registered on DoraHacks
 - [ ] Startup tier active (`arta check` reports it), then *New Launches* demo
 - [ ] Demo video recorded and uploaded (YouTube unlisted or similar)
-- [ ] Public GitHub repository (owner approval required before publishing)
+- [x] Public GitHub repository: https://github.com/artablok/arta-blockchain-intelligence (verified without login, clean clone runs)
 - [ ] DoraHacks BUIDL created, track = Markets and Trading Tools, all fields filled
 - [ ] X post published with DoraHacks link, video and #BuildwithCMC; post URL pasted into the form
