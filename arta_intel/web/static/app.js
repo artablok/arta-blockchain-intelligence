@@ -18,6 +18,7 @@ function usd(x) {
 }
 const pct = (x, frac = false) => (x === null || x === undefined || isNaN(x)) ? "—" : `${(x * (frac ? 100 : 1)) >= 0 ? "+" : ""}${(x * (frac ? 100 : 1)).toFixed(2)}%`;
 const pctCls = (x) => (x === null || x === undefined) ? "" : x >= 0 ? "up" : "down";
+const scoreTxt = (v) => (v === null || v === undefined || isNaN(v)) ? "—" : (Number.isInteger(+v) ? String(+v) : (+v).toFixed(1));
 const int = (x) => (x === null || x === undefined) ? "—" : Number(x).toLocaleString("en-US");
 const pill = (lvl) => `<span class="pill ${esc(lvl)}">${esc(lvl)}</span>`;
 const short = (a) => a && a.length > 16 ? `${a.slice(0, 8)}…${a.slice(-6)}` : (a || "");
@@ -112,7 +113,7 @@ function gauge(score, level, label = "RISK SCORE") {
   return `<svg class="gauge" viewBox="0 0 150 150" role="img" aria-label="${label} ${score}">
     <circle cx="75" cy="75" r="${r}" fill="none" stroke="#24314f" stroke-width="12" stroke-dasharray="${c * 0.75} ${c}" transform="rotate(135 75 75)" stroke-linecap="round"/>
     <circle cx="75" cy="75" r="${r}" fill="none" stroke="${LEVEL_COLOR[level] || "#4c8dff"}" stroke-width="12" stroke-dasharray="${c * frac} ${c}" transform="rotate(135 75 75)" stroke-linecap="round"/>
-    <text x="75" y="80" text-anchor="middle" class="val">${Math.round(score)}</text>
+    <text x="75" y="80" text-anchor="middle" class="val">${scoreTxt(score)}</text>
     <text x="75" y="102" text-anchor="middle" class="cap">${esc(label)}</text>
     <text x="75" y="134" text-anchor="middle" style="font-size:12px;font-weight:700;fill:${LEVEL_COLOR[level] || "#8c9ab6"}">${esc(String(level).toUpperCase())}</text></svg>`;
 }
@@ -346,10 +347,10 @@ $("#br-run").onclick = async () => {
     $("#br-out").innerHTML = `<div class="grid g3">${r.watchlist.map((w) => {
       const n = w.counts.likely_impersonator || 0, nr = w.counts.unverified_lookalike || 0;
       return `<div class="card"><h3><span>${esc(w.symbol)} <span class="sub">${esc(w.target.name)}</span></span>${pill(n ? "high" : nr ? "medium" : "low")}</h3>
-        <div class="kpi"><div class="v ${n ? "down" : "up"}">${n}</div><div class="l">likely impersonators · ${nr} to review · max score ${Math.round(w.max_score)}</div></div>
+        <div class="kpi"><div class="v ${n ? "down" : "up"}">${n}</div><div class="l">likely impersonators · ${nr} to review · max score ${scoreTxt(w.max_score)}</div></div>
         ${w.top_suspects.map((s) => `<div class="finding mt" style="grid-template-columns:6px 1fr auto"><div class="bar" style="background:${LEVEL_COLOR[s.level]}"></div>
           <div><div class="t">${esc(s.symbol)} <span class="muted">${esc(s.name)}</span></div><div class="x">${esc(s.platform)} · <span class="addr">${esc(short(s.address))}</span></div>
-          <div class="x">${s.findings.map((f) => esc(f.title)).join(" · ")}</div></div><div class="p">${Math.round(s.score)}</div></div>`).join("")}
+          <div class="x">${s.findings.map((f) => esc(f.title)).join(" · ")}</div></div><div class="p">${scoreTxt(s.score)}</div></div>`).join("")}
       </div>`;
     }).join("")}</div>${errorsNote(r)}`;
     reportLinks("brand_protection");

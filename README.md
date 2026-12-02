@@ -139,7 +139,7 @@ docs/                   architecture, API evidence, submission kit
 ## Tests
 
 ```bash
-pytest -q        # 28 tests, no network, no credits
+pytest -q        # 29 tests, no network, no credits
 ```
 
 ## Security notes

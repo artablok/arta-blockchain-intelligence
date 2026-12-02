@@ -26,6 +26,13 @@ def _usd(x: Any) -> str:
     return f"${x:.8f}".rstrip("0")
 
 
+def _score(x: Any) -> str:
+    """Risk score exactly as stored (one decimal): 100, 48, 2.5 — same format as the dashboard."""
+    if x is None:
+        return "—"
+    return f"{float(x):g}"
+
+
 def _pct(x: Any, frac: bool = False) -> str:
     if x is None:
         return "—"
@@ -78,7 +85,7 @@ def executive_summary(result: dict) -> list[str]:
             out.append(f"Median volume/market-cap turnover {result['turnover_median']:.3f}; 95th percentile {result['turnover_p95']:.3f}.")
         top = [a for a in result["assets"] if a["level"] in ("critical", "high")][:5]
         if top:
-            out.append("Top anomalies: " + ", ".join(f"{a['symbol']} ({a['score']:.0f})" for a in top) + ".")
+            out.append("Top anomalies: " + ", ".join(f"{a['symbol']} ({_score(a['score'])})" for a in top) + ".")
     elif k == "impersonation":
         c = result.get("counts", {})
         t = result["target"]
@@ -90,7 +97,7 @@ def executive_summary(result: dict) -> list[str]:
     elif k == "brand_protection":
         for w in result.get("watchlist", []):
             out.append(f"{w['symbol']}: {w['counts'].get('likely_impersonator', 0)} likely impersonators, "
-                       f"{w['counts'].get('unverified_lookalike', 0)} unverified look-alikes (max score {w['max_score']:.0f}).")
+                       f"{w['counts'].get('unverified_lookalike', 0)} unverified look-alikes (max score {_score(w['max_score'])}).")
     elif k == "new_launches":
         toks = result.get("tokens", [])
         hi = [t for t in toks if t["level"] in ("critical", "high")]
@@ -133,22 +140,22 @@ def to_markdown(result: dict) -> str:
         L += [f"| {c} | {n} |" for c, n in result["signal_counts"].items()]
         L += ["", "## Flagged assets", "", "| Rank | Asset | Score | Level | Signals |", "|---:|---|---:|---|---|"]
         for a in [a for a in result["assets"] if a["findings"]][:50]:
-            L.append(f"| {a['rank']} | {a['name']} ({a['symbol']}) | {a['score']:.0f} | {a['level']} | {'; '.join(f['title'] for f in a['findings'])} |")
+            L.append(f"| {a['rank']} | {a['name']} ({a['symbol']}) | {_score(a['score'])} | {a['level']} | {'; '.join(f['title'] for f in a['findings'])} |")
     elif k == "impersonation":
         L += ["", "## Candidates", "", "| Verdict | Token | Chain | Address | Liquidity | Score | Signals |", "|---|---|---|---|---:|---:|---|"]
         for c in result["candidates"]:
-            L.append(f"| {c['verdict']} | {c['name']} ({c['symbol']}) | {c['platform']} | `{c['address']}` | {_usd(c['liquidity_usd'])} | {c['score']:.0f} | "
+            L.append(f"| {c['verdict']} | {c['name']} ({c['symbol']}) | {c['platform']} | `{c['address']}` | {_usd(c['liquidity_usd'])} | {_score(c['score'])} | "
                      f"{'; '.join(f['title'] for f in c['findings'])} |")
     elif k == "brand_protection":
         for w in result["watchlist"]:
             L += ["", f"## {w['symbol']}", ""]
             for s in w["top_suspects"]:
-                L.append(f"- **{s['name']} ({s['symbol']})** on {s['platform']} `{s['address']}` — score {s['score']:.0f}: {'; '.join(f['title'] for f in s['findings'])}")
+                L.append(f"- **{s['name']} ({s['symbol']})** on {s['platform']} `{s['address']}` — score {_score(s['score'])}: {'; '.join(f['title'] for f in s['findings'])}")
     elif k == "new_launches":
         L += ["", "| Token | Chain | Liquidity | Holders | Score | Top signals |", "|---|---|---:|---:|---:|---|"]
         for r in result["tokens"]:
             t = r["token"]
-            L.append(f"| {t['name']} ({t['symbol']}) | {t['platform']} | {_usd(t['liquidity_usd'])} | {t.get('holders') or '—'} | {r['score']:.0f} | "
+            L.append(f"| {t['name']} ({t['symbol']}) | {t['platform']} | {_usd(t['liquidity_usd'])} | {t.get('holders') or '—'} | {_score(r['score'])} | "
                      f"{'; '.join(f['title'] for f in r['findings'][:3])} |")
     L += ["", "## Methodology", "", METHODOLOGY, "", "## API evidence", "", "| Endpoint | Source | HTTP | Credits | CMC timestamp |", "|---|---|---|---:|---|"]
     for c in result.get("api_calls", []):
@@ -207,7 +214,7 @@ def to_html(result: dict) -> str:
     k = result.get("kind")
     body: list[str] = []
     if k == "token_scan":
-        body.append(f'<div class="score" style="background:{LEVEL_COLORS[result["level"]]}">{result["score"]:.0f}/100 · {result["level"].upper()}</div>')
+        body.append(f'<div class="score" style="background:{LEVEL_COLORS[result["level"]]}">{_score(result["score"])}/100 · {result["level"].upper()}</div>')
     body.append("<h2>Executive summary</h2><ul class='sum'>" + "".join(f"<li>{_md_inline(s)}</li>" for s in executive_summary(result)) + "</ul>")
 
     def table(head: list[str], rows: list[list[str]], num_cols: set[int] = set()) -> str:
@@ -233,21 +240,21 @@ def to_html(result: dict) -> str:
     elif k == "market_scan":
         body.append("<h2>Signal frequency</h2>" + table(["Signal", "Assets"], [[e(c), str(n)] for c, n in result["signal_counts"].items()], {1}))
         rows = [[str(a["rank"]), f"{e(a['name'])} <b>{e(a['symbol'])}</b>", _usd(a["market_cap"]), f"{a['turnover']:.3f}" if a["turnover"] is not None else "—",
-                 f"{a['score']:.0f}", _pill(a["level"]), e("; ".join(f["title"] for f in a["findings"]))]
+                 f"{_score(a['score'])}", _pill(a["level"]), e("; ".join(f["title"] for f in a["findings"]))]
                 for a in result["assets"] if a["findings"]][:60]
         body.append("<h2>Flagged assets</h2>" + table(["Rank", "Asset", "Mkt cap", "Turnover", "Score", "Level", "Signals"], rows, {0, 2, 3, 4}))
     elif k == "impersonation":
         rows = [[e(c["verdict"].replace("_", " ")), f"{e(c['name'] or '')} <b>{e(c['symbol'] or '')}</b>", e(c["platform"] or ""), f"<code>{e(c['address'])}</code>",
-                 _usd(c["liquidity_usd"]), f"{c['score']:.0f}", e("; ".join(f["title"] for f in c["findings"]))] for c in result["candidates"]]
+                 _usd(c["liquidity_usd"]), f"{_score(c['score'])}", e("; ".join(f["title"] for f in c["findings"]))] for c in result["candidates"]]
         body.append("<h2>Candidates</h2>" + table(["Verdict", "Token", "Chain", "Address", "Liquidity", "Score", "Signals"], rows, {4, 5}))
     elif k == "brand_protection":
         for w in result["watchlist"]:
-            rows = [[f"{e(s['name'] or '')} <b>{e(s['symbol'] or '')}</b>", e(s["platform"] or ""), f"<code>{e(s['address'])}</code>", f"{s['score']:.0f}",
+            rows = [[f"{e(s['name'] or '')} <b>{e(s['symbol'] or '')}</b>", e(s["platform"] or ""), f"<code>{e(s['address'])}</code>", f"{_score(s['score'])}",
                      e("; ".join(f["title"] for f in s["findings"]))] for s in w["top_suspects"]]
             body.append(f"<h2>{e(w['symbol'])}</h2>" + (table(["Token", "Chain", "Address", "Score", "Signals"], rows, {3}) if rows else "<p>No unverified look-alikes found.</p>"))
     elif k == "new_launches":
         rows = [[f"{e(r['token']['name'] or '')} <b>{e(r['token']['symbol'] or '')}</b>", e(r["token"]["platform"] or ""), _usd(r["token"]["liquidity_usd"]),
-                 str(r["token"].get("holders") or "—"), f"{r['score']:.0f}", _pill(r["level"]), e("; ".join(f["title"] for f in r["findings"][:3]))] for r in result["tokens"]]
+                 str(r["token"].get("holders") or "—"), f"{_score(r['score'])}", _pill(r["level"]), e("; ".join(f["title"] for f in r["findings"][:3]))] for r in result["tokens"]]
         body.append("<h2>Tokens</h2>" + table(["Token", "Chain", "Liquidity", "Holders", "Score", "Level", "Top signals"], rows, {2, 3, 4}))
 
     body.append(f"<h2>Methodology</h2><p>{e(METHODOLOGY)}</p>")

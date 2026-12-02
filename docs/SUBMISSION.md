@@ -126,7 +126,7 @@ with our key. The dashboard's *API Evidence* page and every report appendix list
 
 | Criterion (points) | Where it is demonstrated |
 |---|---|
-| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 28 automated tests on GitHub Actions (Python 3.10–3.12), verified from a clean clone |
+| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 29 automated tests on GitHub Actions (Python 3.10–3.12), verified from a clean clone |
 | Usefulness to a real person (25) | Pre-trade token check, wallet look-alike warning, listing due diligence, brand monitoring; one-click reports |
 | Interesting use of the API (20) | 16 endpoints across CEX + DEX joined into one identity model; robust statistics on listings; security + flow + holders fused into an explainable score |
 | Code quality and documentation (15) | Typed modules, one wrapper per endpoint, caching/rate limiting/backoff, no secrets or CMC data committed, architecture + evidence docs |

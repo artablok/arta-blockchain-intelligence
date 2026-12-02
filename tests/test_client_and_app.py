@@ -190,3 +190,15 @@ def test_report_html_escapes_hostile_token_names():
                            "platform": "BSC", "address": "0x1", "liquidity_usd": 1, "score": 50, "findings": []}]}
     out = reports.to_html(res)
     assert "<script>alert" not in out and "&lt;script&gt;" in out
+
+
+def test_scores_are_shown_exactly_not_rounded():
+    """Dashboard gauge and reports must show the same exact score (e.g. 2.5, not 2 or 3)."""
+    from arta_intel.reports import _score
+    assert _score(2.5) == "2.5" and _score(100.0) == "100" and _score(48) == "48" and _score(None) == "—"
+    res = {"kind": "token_scan", "generated_at": "2026-12-02T00:00:00", "data_source": "live", "api_calls": [], "score": 2.5,
+           "level": "low", "findings": [], "pools": [], "security": None, "identity": None,
+           "token": {"name": "S", "symbol": "S", "address": "0x1", "platform": "Ethereum", "price": 1, "market_cap": 1,
+                     "liquidity_usd": 1, "volume_24h": 1, "holders": 1, "age_days": 1, "creator": None, "owner": None,
+                     "flow_24h": {"buys": 0, "sells": 0, "unique_buyers": 0, "unique_sellers": 0}}}
+    assert "2.5/100" in reports.to_html(res) and "2.5/100" in reports.to_markdown(res)
