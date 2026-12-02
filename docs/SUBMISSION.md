@@ -2,6 +2,8 @@
 
 Everything needed for the DoraHacks BUIDL form for **Build with CMC: API Hackathon, Round 2**.
 
+**Status: submitted, Under Review.** DoraHacks BUIDL: https://dorahacks.io/build/53003 · Demo video: https://youtu.be/0uoQFdcge58 · Submission post on X: https://x.com/BlockchainArta/status/2128195633328648442
+
 **Repository:** https://github.com/artablok/arta-blockchain-intelligence · **Team:** Arta Blockchain (https://artablockchain.in/) · support@artablockchain.in
 
 **Submissions close: Wednesday, 9 December 2026, 23:59 UTC** (official CMC hackathon page).
@@ -13,15 +15,15 @@ Judging runs 10–25 December 2026, and results follow on 30 December 2026.
 |---|---|
 | BUIDL name | Arta Blockchain Intelligence |
 | Team / profile | Arta Blockchain · https://artablockchain.in/ · support@artablockchain.in |
-| Track | Markets and Trading Tools |
+| Track | Data and Visualisation |
 | Tagline (≤ 1 line) | Explainable token-risk and market-integrity scanner built on the CoinMarketCap API |
 | Description | Section "Description" below |
 | GitHub | https://github.com/artablok/arta-blockchain-intelligence |
-| Demo video | YouTube (unlisted) link, after recording |
+| Demo video | https://youtu.be/0uoQFdcge58 (YouTube, unlisted, English captions) |
 | CMC endpoints used | Table "CMC API endpoints used" below |
 | Evidence of a real API call | https://github.com/artablok/arta-blockchain-intelligence/blob/main/docs/API_EVIDENCE.md |
 | What the API made possible / where it got in the way | Section of the same name below |
-| X post URL | URL of the **submission post** (section below: must link the BUIDL + video). Announcement already live: https://x.com/BlockchainArta/status/2128123258104881322 |
+| X post URL | https://x.com/BlockchainArta/status/2128195633328648442 (submission post: BUIDL + video + #BuildwithCMC). Earlier announcement: https://x.com/BlockchainArta/status/2128123258104881322 |
 | Website | https://artablockchain.in/ |
 | License | Source-available evaluation license, © 2026 Arta Blockchain. All rights reserved. |
 
@@ -30,15 +32,16 @@ Judging runs 10–25 December 2026, and results follow on 30 December 2026.
 - Launch announcement on X (2 Dec 2026): https://x.com/BlockchainArta/status/2128123258104881322
 
 - Repository: https://github.com/artablok/arta-blockchain-intelligence
-- DoraHacks BUIDL: add once created
-- Demo video: add once uploaded
+- DoraHacks BUIDL: https://dorahacks.io/build/53003
+- Demo video: https://youtu.be/0uoQFdcge58
+- Submission post on X: https://x.com/BlockchainArta/status/2128195633328648442
 - Hashtag: `#BuildwithCMC` · mention `@CoinMarketCap` on X
 - Wording: use "likely impersonator" / "unverified look-alike" / "warrants review", never "scam" for a named token.
 
 ## Track
 
-**Markets and Trading Tools**: a scanner and screener that protects traders before they buy.
-(Alternative fit: *Data and Visualisation*.)
+**Data and Visualisation**: a dashboard and research tool that makes market-integrity and token-risk data legible,
+with explainable scores, charts and exportable reports.
 
 ## One-liner
 
@@ -134,7 +137,7 @@ with our key. The dashboard's *API Evidence* page and every report appendix list
 
 ## Demo video
 
-Step-by-step recording guide: `private/ДЕМО-ВИДЕО.md` (local, not published). Two-minute storyline:
+Published demo: https://youtu.be/0uoQFdcge58 (2:00, English narration and captions). Storyline:
 
 1. **Hook.** "41 tokens are using the TRUMP ticker right now. Which ones are real?"
 2. **Overview.** Live badge, market cap, Fear & Greed, integrity snapshot.
@@ -157,8 +160,8 @@ announcement.
 > Arta Blockchain Intelligence, built on the @CoinMarketCap API: explainable rug/honeypot scores for any DEX token,
 > abnormal-turnover detection across the market, and a look-alike radar across every chain.
 >
-> 🎥 <demo video link>
-> 🔗 <DoraHacks BUIDL link>
+> 🎥 https://youtu.be/0uoQFdcge58
+> 🔗 https://dorahacks.io/build/53003
 > 💻 github.com/artablok/arta-blockchain-intelligence
 >
 > #BuildwithCMC
@@ -172,9 +175,9 @@ announcement.
 - [x] No API key or CoinMarketCap data in the repository or its history
 - [x] License: proprietary source-available (judges may view and run; rights reserved)
 - [x] Registered on DoraHacks
-- [ ] Startup tier active (`arta check` reports it), then *New Launches* demo
-- [ ] Demo video recorded and uploaded (YouTube unlisted or similar)
+- [ ] Startup tier active (activation requested from the organisers; `arta check` reports it), then *New Launches* demo
+- [x] Demo video uploaded: https://youtu.be/0uoQFdcge58 (unlisted, English captions)
 - [x] Public GitHub repository: https://github.com/artablok/arta-blockchain-intelligence (verified without login, clean clone runs)
-- [ ] DoraHacks BUIDL created, track = Markets and Trading Tools, all fields filled
+- [x] DoraHacks BUIDL submitted, track = Data and Visualisation: https://dorahacks.io/build/53003 (Under Review)
 - [x] Launch announcement on X: https://x.com/BlockchainArta/status/2128123258104881322
-- [ ] Submission post on X with DoraHacks BUIDL link + video link + #BuildwithCMC; its URL pasted into the form
+- [x] Submission post on X with BUIDL link + video link + #BuildwithCMC: https://x.com/BlockchainArta/status/2128195633328648442

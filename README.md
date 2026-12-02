@@ -7,12 +7,23 @@ Spot abnormal turnover, de-pegs and price shocks across the market, score any DE
 risk, and find unofficial tokens that copy a real asset's ticker, name, logo or website, each backed by
 an audit trail of the CoinMarketCap requests behind every number.
 
-> Built for the **CoinMarketCap API Hackathon 2026 (Round 2)** · Track: **Markets and Trading Tools** ·
+> Built for the **CoinMarketCap API Hackathon 2026 (Round 2)** · Track: **Data and Visualisation** ·
 > submissions close **9 December 2026, 23:59 UTC** · By **Arta Blockchain** ([artablockchain.in](https://artablockchain.in/)) · `#BuildwithCMC`
 >
 > Data provided by [CoinMarketCap.com](https://coinmarketcap.com).
 
 ---
+
+## Hackathon submission
+
+| | |
+|---|---|
+| Status | Submitted · **Under Review** |
+| Track | Data and Visualisation |
+| DoraHacks BUIDL | https://dorahacks.io/build/53003 |
+| Demo video (2 min) | https://youtu.be/0uoQFdcge58 |
+| Submission post on X | https://x.com/BlockchainArta/status/2128195633328648442 |
+| Repository | https://github.com/artablok/arta-blockchain-intelligence |
 
 ## Why
 
