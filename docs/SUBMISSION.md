@@ -21,11 +21,13 @@ Judging runs 10–25 December 2026, and results follow on 30 December 2026.
 | CMC endpoints used | Table "CMC API endpoints used" below |
 | Evidence of a real API call | https://github.com/artablok/arta-blockchain-intelligence/blob/main/docs/API_EVIDENCE.md |
 | What the API made possible / where it got in the way | Section of the same name below |
-| X post URL | URL of the post below, after publishing |
+| X post URL | URL of the **submission post** (section below: must link the BUIDL + video). Announcement already live: https://x.com/BlockchainArta/status/2128123258104881322 |
 | Website | https://artablockchain.in/ |
 | License | Source-available evaluation license, © 2026 Arta Blockchain. All rights reserved. |
 
 ## Links for announcements (Telegram, CMC Community, X)
+
+- Launch announcement on X (2 Dec 2026): https://x.com/BlockchainArta/status/2128123258104881322
 
 - Repository: https://github.com/artablok/arta-blockchain-intelligence
 - DoraHacks BUIDL: add once created
@@ -124,7 +126,7 @@ with our key. The dashboard's *API Evidence* page and every report appendix list
 
 | Criterion (points) | Where it is demonstrated |
 |---|---|
-| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 28 automated tests, verified from a clean clone |
+| Does it work (30) | Live dashboard on the user's own key; `arta check`; keyless mode for judges; 28 automated tests on GitHub Actions (Python 3.10–3.12), verified from a clean clone |
 | Usefulness to a real person (25) | Pre-trade token check, wallet look-alike warning, listing due diligence, brand monitoring; one-click reports |
 | Interesting use of the API (20) | 16 endpoints across CEX + DEX joined into one identity model; robust statistics on listings; security + flow + holders fused into an explainable score |
 | Code quality and documentation (15) | Typed modules, one wrapper per endpoint, caching/rate limiting/backoff, no secrets or CMC data committed, architecture + evidence docs |
@@ -144,6 +146,11 @@ Step-by-step recording guide: `private/ДЕМО-ВИДЕО.md` (local, not publi
 8. **Close.** "Every number traced to a CoinMarketCap request. #BuildwithCMC"
 
 ## X / Twitter post (required)
+
+The rules require a post *with a link to your DoraHacks submission, demo video, and the hashtag #BuildwithCMC*,
+and its URL goes into the form. The 2 Dec announcement (https://x.com/BlockchainArta/status/2128123258104881322) links GitHub only, so publish this
+**submission post** once the BUIDL page and the video exist, and paste *its* URL into the form. Optionally quote the
+announcement.
 
 > 41 tokens are using the $TRUMP ticker right now. Only one is official.
 >
@@ -169,4 +176,5 @@ Step-by-step recording guide: `private/ДЕМО-ВИДЕО.md` (local, not publi
 - [ ] Demo video recorded and uploaded (YouTube unlisted or similar)
 - [x] Public GitHub repository: https://github.com/artablok/arta-blockchain-intelligence (verified without login, clean clone runs)
 - [ ] DoraHacks BUIDL created, track = Markets and Trading Tools, all fields filled
-- [ ] X post published with DoraHacks link, video and #BuildwithCMC; post URL pasted into the form
+- [x] Launch announcement on X: https://x.com/BlockchainArta/status/2128123258104881322
+- [ ] Submission post on X with DoraHacks BUIDL link + video link + #BuildwithCMC; its URL pasted into the form

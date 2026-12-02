@@ -1,5 +1,7 @@
 # Arta Blockchain Intelligence
 
+[![tests](https://github.com/artablok/arta-blockchain-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/artablok/arta-blockchain-intelligence/actions/workflows/ci.yml)
+
 **Market-integrity and token-risk analytics on the CoinMarketCap API.**
 Spot abnormal turnover, de-pegs and price shocks across the market, score any DEX token for rug and honeypot
 risk, and find unofficial tokens that copy a real asset's ticker, name, logo or website, each backed by
