@@ -104,7 +104,16 @@ def create_app(intel: Intel | None = None) -> FastAPI:
         if request.url.path.startswith("/api/") and request.url.path != "/api/status":
             # Use the transport peer address. Do not trust arbitrary X-Forwarded-For headers.
             peer = request.client.host if request.client else "unknown"
-            app.state.api_budget.charge(peer, _work_units(request.url.path, dict(request.query_params)))
+            try:
+                app.state.api_budget.charge(peer, _work_units(request.url.path, dict(request.query_params)))
+            except HTTPException as exc:
+                detail = exc.detail if isinstance(exc.detail, dict) else {"message": str(exc.detail)}
+                response = JSONResponse({"error": detail}, status_code=exc.status_code)
+                response.set_cookie(
+                    SESSION_COOKIE, session, max_age=SESSION_TTL_SECONDS, httponly=True,
+                    secure=request.url.scheme == "https", samesite="lax", path="/",
+                )
+                return response
 
         response = await call_next(request)
         response.set_cookie(
