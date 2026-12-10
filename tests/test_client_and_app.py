@@ -202,3 +202,46 @@ def test_scores_are_shown_exactly_not_rounded():
                      "liquidity_usd": 1, "volume_24h": 1, "holders": 1, "age_days": 1, "creator": None, "owner": None,
                      "flow_24h": {"buys": 0, "sells": 0, "unique_buyers": 0, "unique_sellers": 0}}}
     assert "2.5/100" in reports.to_html(res) and "2.5/100" in reports.to_markdown(res)
+
+
+def test_api_calls_endpoint_fails_closed_and_requires_admin_key(intel):
+    app = TestClient(create_app(intel))
+    assert app.get("/api/calls").status_code == 404
+    intel.settings.api_admin_key = "admin-test-secret"
+    assert app.get("/api/calls").status_code == 404
+    response = app.get("/api/calls", headers={"X-ARTA-ADMIN-KEY": "admin-test-secret"})
+    assert response.status_code == 200
+    assert "test-key-0000" not in response.text
+
+
+def test_api_client_rate_limit_is_enforced(intel):
+    intel.settings.api_client_requests_per_min = 1
+    app = TestClient(create_app(intel))
+    assert app.get("/api/status").status_code == 200  # status is low-cost and exempt
+    assert app.get("/api/overview").status_code == 200
+    limited = app.get("/api/overview")
+    assert limited.status_code == 429
+    assert limited.json()["error"]["code"] == "CLIENT_RATE_LIMIT"
+
+
+def test_report_results_are_isolated_between_browser_sessions(intel):
+    first = TestClient(create_app(intel))
+    second = TestClient(first.app)
+    scan = first.get("/api/token/scan", params={"platform": "ethereum", "address": "0x" + "1" * 40})
+    assert scan.status_code == 200
+    assert first.get("/api/report/token_scan?fmt=json").status_code == 200
+    assert second.get("/api/report/token_scan?fmt=json").status_code == 404
+
+
+def test_market_scan_limit_is_bounded_by_server_setting(intel):
+    intel.settings.max_market_scan_limit = 100
+    app = TestClient(create_app(intel))
+    response = app.get("/api/market/scan", params={"limit": 5000})
+    assert response.status_code == 422
+
+
+def test_brand_watchlist_is_bounded(intel):
+    app = TestClient(create_app(intel))
+    symbols = ",".join(["A"] * 11)
+    response = app.get("/api/brand-protection", params={"symbols": symbols})
+    assert response.status_code == 422
