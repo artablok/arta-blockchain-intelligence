@@ -48,6 +48,12 @@ class Settings:
     cache_ttl: int = field(default_factory=lambda: _int("ARTA_CACHE_TTL", 120))
     # Requests per minute we allow ourselves (sliding window). Keep below the plan limit shown by `arta check`.
     rate_per_min: int = field(default_factory=lambda: _int("ARTA_RATE_PER_MIN", 40))
+    # Web API guardrails. These are per-process limits; use a shared gateway/Redis limiter for multi-worker deployments.
+    api_client_requests_per_min: int = field(default_factory=lambda: _int("ARTA_API_CLIENT_REQUESTS_PER_MIN", 30))
+    api_client_work_units_per_min: int = field(default_factory=lambda: _int("ARTA_API_CLIENT_WORK_UNITS_PER_MIN", 20))
+    api_global_work_units_per_min: int = field(default_factory=lambda: _int("ARTA_API_GLOBAL_WORK_UNITS_PER_MIN", 120))
+    api_admin_key: str | None = field(default_factory=lambda: os.environ.get("ARTA_API_ADMIN_KEY") or None)
+    max_market_scan_limit: int = field(default_factory=lambda: _int("ARTA_MAX_MARKET_SCAN_LIMIT", 500))
     timeout: float = 20.0
     threat_feed_url: str = field(
         default_factory=lambda: os.environ.get(
