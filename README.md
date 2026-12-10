@@ -153,6 +153,12 @@ docs/                   architecture, API evidence, submission kit
 pytest -q        # 29 tests, no network, no credits
 ```
 
+## Web API access controls
+
+The API applies per-peer request and work-unit budgets (defaults: 30 requests/minute and 20 work units/minute per client; 120 work units/minute globally), caps market scans at 500 assets by default, bounds watchlists and launch platform lists, and isolates generated report state by a random HttpOnly browser-session cookie. The \`/api/calls\` operational evidence endpoint is disabled unless \`ARTA_API_ADMIN_KEY\` is configured; when enabled it requires the \`X-ARTA-ADMIN-KEY\` header and uses constant-time comparison.
+
+The built-in limiter is process-local and uses the transport peer IP. It is defence-in-depth for a single process, not a distributed quota service. For public multi-worker deployments, place a shared Redis/API-gateway limiter and an explicit trusted-proxy configuration in front of the app. Do not trust arbitrary \`X-Forwarded-For\` values. Set a strong admin key through the deployment secret manager; never commit it.
+
 ## Security notes
 
 - The API key is read from `.env` (git-ignored), sent only as the `X-CMC_PRO_API_KEY` header, and never logged,
